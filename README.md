@@ -1,0 +1,71 @@
+# Advent of Code 2026
+
+A repo for [Advent of Code 2026](https://adventofcode.com/2026) — experimenting with a different language, paradigm, or twist every day.
+
+## Progress
+
+| Day | Puzzle | Language / Twist | Part 1 | Part 2 | Runtime | Notes |
+| :-: | :----- | :--------------- | :----: | :----: | ------: | :---- |
+| [01](day01/) | [Dusty Shed](https://adventofcode.com/2026/day/1) | PowerShell (`Object pipeline`) | ★ | ★ | ~764 ms | Single-pass `Group-Object` + `Sort-Object` |
+
+## Structure
+
+Each day lives in its own self-contained folder (`day01/`, `day02/`, ...):
+
+```text
+AdventOfCode2026/
+├── .gitignore
+├── README.md
+├── scripts/
+│   ├── aoc.py          # Scaffolder, input fetcher, example checker & benchmark runner
+│   └── test_aoc.py     # Unit tests for the CLI helper
+└── day01/
+    ├── README.md       # Approach, complexity, runtime notes, and optional visuals
+    ├── day.json        # Runner configuration & expected example answers
+    ├── ex.txt          # Public example input
+    ├── in.txt          # Personal puzzle input (gitignored)
+    └── solution.*      # Day's implementation
+```
+
+## Quick Start
+
+All repository helpers use Python 3 (standard library only, no extra packages required).
+
+### 1. Configure your session cookie (optional, for auto-fetching inputs)
+
+Save your Advent of Code `session` cookie in `.aoc_session` (gitignored) or set `AOC_SESSION`:
+
+```powershell
+$env:AOC_SESSION = "your_session_cookie_here"
+```
+
+### 2. Scaffold a new day
+
+```bash
+python scripts/aoc.py new 1 --lang python --twist "Pure stdlib"
+```
+
+Supported built-in templates include `python`, `js`/`node`, `ts`, `rust`, `go`, `powershell`, or any custom `--lang` name.
+
+### 3. Fetch personal input
+
+```bash
+python scripts/aoc.py fetch 1
+```
+
+Inputs are cached locally in `day01/in.txt` and never re-downloaded unless `--force` is passed.
+
+### 4. Run & benchmark
+
+```bash
+# Verify against ex.txt first, then run & time in.txt
+python scripts/aoc.py run 1
+
+# Run only the example or only the personal input
+python scripts/aoc.py run 1 --example
+python scripts/aoc.py run 1 --input
+```
+
+## Notes on Advent of Code Etiquette
+
+Following [Advent of Code's guidelines](https://adventofcode.com/about#faq_copying), personal puzzle inputs (`in.txt`, `input.txt`) and full puzzle texts are excluded via `.gitignore`.
