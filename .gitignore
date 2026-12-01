@@ -1,0 +1,72 @@
+# Advent of Code inputs, puzzle texts, and session secrets
+inputs/
+in.txt
+input.txt
+input_*.txt
+*.in
+*.input
+.env
+.env.*
+session.txt
+.aoc_session
+*cookie*
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# JavaScript / TypeScript / Bun / Deno
+node_modules/
+dist/
+.tsbuildinfo
+*.log
+
+# Rust
+target/
+**/*.rs.bk
+
+# Go
+*.test
+vendor/
+
+# C / C++ / Zig / General binaries
+*.o
+*.obj
+*.exe
+*.out
+*.dll
+*.so
+*.dylib
+*.pdb
+build/
+cmake-build-*/
+.zig-cache/
+zig-out/
+
+# Java / Kotlin / .NET
+*.class
+*.jar
+bin/
+obj/
+.gradle/
+
+# Elixir / Haskell
+_build/
+deps/
+dist-newstyle/
