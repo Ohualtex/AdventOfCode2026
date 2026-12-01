@@ -1,0 +1,18 @@
+{
+  "day": 1,
+  "title": "Dusty Shed",
+  "language": "powershell",
+  "twist": "Object pipeline",
+  "build": null,
+  "command": [
+    "powershell",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "solution.ps1"
+  ],
+  "expected_example": {
+    "part1": 186276,
+    "part2": 193050
+  }
+}
