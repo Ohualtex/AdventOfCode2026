@@ -7,6 +7,7 @@ A repo for [Advent of Code 2026](https://adventofcode.com/2026) — experimentin
 | Day | Puzzle | Language / Twist | Part 1 | Part 2 | Runtime | Notes |
 | :-: | :----- | :--------------- | :----: | :----: | ------: | :---- |
 | [01](day01/) | [Dusty Shed](https://adventofcode.com/2026/day/1) | PowerShell (`Object pipeline`) | ★ | ★ | ~764 ms | Single-pass `Group-Object` + `Sort-Object` |
+| [02](day02/) | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | TypeScript (`Node 24 native`) | ★ | ★ | ~112 ms | Mod-6 cycle & greedy frequency batching |
 
 ## Structure
 
