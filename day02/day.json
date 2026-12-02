@@ -1,0 +1,15 @@
+{
+  "day": 2,
+  "title": "Fulminating Farmland",
+  "language": "ts",
+  "twist": "TypeScript (Node 24 native)",
+  "build": null,
+  "command": [
+    "node",
+    "solution.ts"
+  ],
+  "expected_example": {
+    "part1": 16,
+    "part2": null
+  }
+}
