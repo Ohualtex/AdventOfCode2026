@@ -1,0 +1,24 @@
+{
+  "day": 3,
+  "title": "Foggy Forest",
+  "language": "csharp",
+  "twist": ".NET 10 Release build",
+  "build": [
+    "dotnet",
+    "build",
+    "-c",
+    "Release",
+    "--nologo",
+    "-v",
+    "q"
+  ],
+  "command": [
+    "dotnet",
+    "exec",
+    "bin/Release/net10.0/Day03.dll"
+  ],
+  "expected_example": {
+    "part1": 5,
+    "part2": null
+  }
+}
