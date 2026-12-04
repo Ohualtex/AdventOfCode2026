@@ -42,8 +42,7 @@ public class Solution {
     }
 
     private static long solvePart2(List<String> barcodes) {
-        // Unlocked after solving Part 1.
-        return 0;
+        return minPeriod(String.join("", barcodes));
     }
 
     public static void main(String[] args) throws IOException {
