@@ -1,0 +1,18 @@
+{
+  "day": 4,
+  "title": "Perilous Pier",
+  "language": "java",
+  "twist": "Java 25 LTS",
+  "build": [
+    "javac",
+    "Solution.java"
+  ],
+  "command": [
+    "java",
+    "Solution"
+  ],
+  "expected_example": {
+    "part1": 16,
+    "part2": null
+  }
+}
