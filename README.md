@@ -10,6 +10,7 @@ A repo for [Advent of Code 2026](https://adventofcode.com/2026) — experimentin
 | [02](day02/) | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | TypeScript (`Node 24 native`) | ★ | ★ | ~112 ms | Mod-6 cycle & greedy frequency batching |
 | [03](day03/) | [Foggy Forest](https://adventofcode.com/2026/day/3) | C# (`.NET 10 Release`) | ★ | ★ | ~91 ms | First-quadrant vector square counting |
 | [04](day04/) | [Perilous Pier](https://adventofcode.com/2026/day/4) | Java (`25 LTS`) | ★ | ★ | ~132 ms | Wildcard (`?`) residue-class period detection |
+| [05](day05/) | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | Ruby (`2.6 Proc`) | ★ | ★ | ~48 ms | `Proc` transitions & 4-digit bounded BFS |
 
 ## Structure
 
