@@ -1,0 +1,15 @@
+{
+  "day": 5,
+  "title": "Rhythmic Factory",
+  "language": "ruby",
+  "twist": "Ruby 2.6 Proc transitions + 4-digit bounded BFS",
+  "build": null,
+  "command": [
+    "ruby",
+    "solution.rb"
+  ],
+  "expected_example": {
+    "part1": 4268,
+    "part2": 35332647
+  }
+}
