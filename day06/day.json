@@ -1,0 +1,15 @@
+{
+  "day": 6,
+  "title": "Obscured Airfield",
+  "language": "python",
+  "twist": "Graph-to-grid reconstruction",
+  "build": null,
+  "command": [
+    "python",
+    "solution.py"
+  ],
+  "expected_example": {
+    "part1": 6,
+    "part2": null
+  }
+}
