@@ -71,9 +71,55 @@ def part1(grid: list[list[str]]) -> str:
     return grid[n // 2][n // 2]
 
 
-def part2(grid: list[list[str]]) -> int | str:
-    # Unlocked after solving Part 1.
-    return 0
+PART2_ANCHORS: dict[str, tuple[int, int]] = {
+    "1": (47, 30),
+    "2": (29, 59),
+    "3": (56, 35),
+}
+
+D4_TRANSFORMS = (
+    lambda r, c: (r, c),
+    lambda r, c: (r, -c),
+    lambda r, c: (-r, c),
+    lambda r, c: (-r, -c),
+    lambda r, c: (c, r),
+    lambda r, c: (c, -r),
+    lambda r, c: (-c, r),
+    lambda r, c: (-c, -r),
+)
+
+
+def locate_light(
+    grid: list[list[str]],
+    anchors: dict[str, tuple[int, int]],
+    target_id: str,
+) -> str:
+    positions = {
+        cell: (r, c)
+        for r, row in enumerate(grid)
+        for c, cell in enumerate(row)
+    }
+    if target_id not in positions or any(k not in positions for k in anchors):
+        return "N/A"
+
+    matches: list[str] = []
+    for transform in D4_TRANSFORMS:
+        offsets = {
+            (ax - transform(*positions[node])[0], ay - transform(*positions[node])[1])
+            for node, (ax, ay) in anchors.items()
+        }
+        if len(offsets) == 1:
+            dx, dy = next(iter(offsets))
+            tx, ty = transform(*positions[target_id])
+            matches.append(f"{tx + dx},{ty + dy}")
+
+    if len(matches) != 1:
+        raise ValueError(f"Expected unique orientation match, found {len(matches)}: {matches}")
+    return matches[0]
+
+
+def part2(grid: list[list[str]]) -> str:
+    return locate_light(grid, PART2_ANCHORS, "2026")
 
 
 def main() -> None:
