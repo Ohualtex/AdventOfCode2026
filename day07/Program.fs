@@ -1,72 +1,172 @@
 open System
 open System.Collections.Generic
 open System.IO
+open System.Numerics
 open System.Text.RegularExpressions
 
-type Rule =
-    | Fixed of int64 * int64
-    | Offset of string * int64 * int64
-    | Between of string * string
+[<Struct>]
+type Rat =
+    val Num: bigint
+    val Den: bigint
 
-let parseRules (lines: string seq) =
-    let rules = Dictionary<string, Rule>()
+    new(num: bigint, den: bigint) =
+        if den.IsZero then
+            invalidArg "den" "Denominator cannot be zero"
+
+        let n, d = if den.Sign < 0 then (-num, -den) else (num, den)
+        if n.IsZero then
+            { Num = 0I; Den = 1I }
+        else
+            let g = BigInteger.GreatestCommonDivisor(BigInteger.Abs(n), d)
+            { Num = n / g; Den = d / g }
+
+    static member Zero = Rat(0I, 1I)
+    static member One = Rat(1I, 1I)
+    static member FromInt64(v: int64) = Rat(bigint v, 1I)
+    member this.IsZero = this.Num.IsZero
+    member this.IsInteger = this.Den = 1I
+
+    static member (+)(a: Rat, b: Rat) =
+        Rat(a.Num * b.Den + b.Num * a.Den, a.Den * b.Den)
+
+    static member (-)(a: Rat, b: Rat) =
+        Rat(a.Num * b.Den - b.Num * a.Den, a.Den * b.Den)
+
+    static member (*)(a: Rat, b: Rat) =
+        Rat(a.Num * b.Num, a.Den * b.Den)
+
+    static member (/)(a: Rat, b: Rat) =
+        Rat(a.Num * b.Den, a.Den * b.Num)
+
+type LinearRow =
+    { Coeffs: Dictionary<string, Rat>
+      mutable RhsX: Rat
+      mutable RhsY: Rat }
+
+let parseEquations (lines: string seq) =
     let atRx = Regex(@"^(\S+) is at (-?\d+),(-?\d+)$")
     let offsetRx = Regex(@"^(\S+) is ([+-]?\d+),([+-]?\d+) from (\S+)$")
     let betweenRx = Regex(@"^(\S+) is between (\S+) and (\S+)$")
+
+    let rows = ResizeArray<LinearRow>()
+
+    let addTerm (coeffs: Dictionary<string, Rat>) (name: string) (delta: Rat) =
+        match coeffs.TryGetValue(name) with
+        | true, existing ->
+            let updated = existing + delta
+            if updated.IsZero then coeffs.Remove(name) |> ignore
+            else coeffs[name] <- updated
+        | false, _ ->
+            if not delta.IsZero then
+                coeffs[name] <- delta
 
     for raw in lines do
         let line = raw.Trim()
         if line <> "" then
             let mAt = atRx.Match(line)
             if mAt.Success then
-                rules[mAt.Groups[1].Value] <-
-                    Fixed(int64 mAt.Groups[2].Value, int64 mAt.Groups[3].Value)
+                let coeffs = Dictionary<string, Rat>()
+                coeffs[mAt.Groups[1].Value] <- Rat.One
+                rows.Add(
+                    { Coeffs = coeffs
+                      RhsX = Rat.FromInt64(int64 mAt.Groups[2].Value)
+                      RhsY = Rat.FromInt64(int64 mAt.Groups[3].Value) }
+                )
             else
                 let mOff = offsetRx.Match(line)
                 if mOff.Success then
-                    rules[mOff.Groups[1].Value] <-
-                        Offset(mOff.Groups[4].Value, int64 mOff.Groups[2].Value, int64 mOff.Groups[3].Value)
+                    let coeffs = Dictionary<string, Rat>()
+                    addTerm coeffs mOff.Groups[1].Value Rat.One
+                    addTerm coeffs mOff.Groups[4].Value (Rat.FromInt64(-1L))
+                    rows.Add(
+                        { Coeffs = coeffs
+                          RhsX = Rat.FromInt64(int64 mOff.Groups[2].Value)
+                          RhsY = Rat.FromInt64(int64 mOff.Groups[3].Value) }
+                    )
                 else
                     let mBet = betweenRx.Match(line)
                     if mBet.Success then
-                        rules[mBet.Groups[1].Value] <-
-                            Between(mBet.Groups[2].Value, mBet.Groups[3].Value)
+                        let coeffs = Dictionary<string, Rat>()
+                        addTerm coeffs mBet.Groups[1].Value (Rat.FromInt64(2L))
+                        addTerm coeffs mBet.Groups[2].Value (Rat.FromInt64(-1L))
+                        addTerm coeffs mBet.Groups[3].Value (Rat.FromInt64(-1L))
+                        rows.Add(
+                            { Coeffs = coeffs
+                              RhsX = Rat.Zero
+                              RhsY = Rat.Zero }
+                        )
                     else
                         failwithf "Unrecognized rule: %s" line
 
-    rules
+    rows
 
-let createResolver (rules: Dictionary<string, Rule>) =
-    let memo = Dictionary<string, int64 * int64>()
+let eliminateWith (target: LinearRow) (pivotVar: string) (pivotRow: LinearRow) =
+    match target.Coeffs.TryGetValue(pivotVar) with
+    | false, _ -> ()
+    | true, factor ->
+        target.Coeffs.Remove(pivotVar) |> ignore
+        for kv in pivotRow.Coeffs do
+            if kv.Key <> pivotVar then
+                let delta = factor * kv.Value
+                match target.Coeffs.TryGetValue(kv.Key) with
+                | true, cur ->
+                    let nextVal = cur - delta
+                    if nextVal.IsZero then target.Coeffs.Remove(kv.Key) |> ignore
+                    else target.Coeffs[kv.Key] <- nextVal
+                | false, _ ->
+                    target.Coeffs[kv.Key] <- Rat.Zero - delta
+        target.RhsX <- target.RhsX - factor * pivotRow.RhsX
+        target.RhsY <- target.RhsY - factor * pivotRow.RhsY
 
-    let rec resolve name =
-        match memo.TryGetValue(name) with
-        | true, coords -> coords
-        | false, _ ->
-            let coords =
-                match rules[name] with
-                | Fixed(x, y) -> (x, y)
-                | Offset(src, dx, dy) ->
-                    let sx, sy = resolve src
-                    (sx + dx, sy + dy)
-                | Between(a, b) ->
-                    let ax, ay = resolve a
-                    let bx, by = resolve b
-                    ((ax + bx) / 2L, (ay + by) / 2L)
+let solveLinearSystem (rows: ResizeArray<LinearRow>) =
+    let pivots = Dictionary<string, LinearRow>()
+    let order = ResizeArray<string>()
 
-            memo[name] <- coords
-            coords
+    // Forward elimination: new pivot rows only depend on variables added later or free variables.
+    for row in rows do
+        let mutable nextPivot =
+            row.Coeffs.Keys |> Seq.tryFind (fun k -> pivots.ContainsKey(k))
 
-    resolve
+        while nextPivot.IsSome do
+            let pv = nextPivot.Value
+            eliminateWith row pv pivots[pv]
+            nextPivot <- row.Coeffs.Keys |> Seq.tryFind (fun k -> pivots.ContainsKey(k))
 
-let solvePart1 (rules: Dictionary<string, Rule>) =
-    let resolve = createResolver rules
-    let x, y = resolve "SHOVEL"
-    sprintf "%d,%d" x y
+        if row.Coeffs.Count = 0 then
+            if not row.RhsX.IsZero || not row.RhsY.IsZero then
+                failwith "Inconsistent linear system"
+        else
+            let pivotVar = row.Coeffs.Keys |> Seq.head
+            let pivotCoeff = row.Coeffs[pivotVar]
+            let inv = Rat.One / pivotCoeff
+            for k in List<string>(row.Coeffs.Keys) do
+                row.Coeffs[k] <- row.Coeffs[k] * inv
+            row.RhsX <- row.RhsX * inv
+            row.RhsY <- row.RhsY * inv
+            pivots[pivotVar] <- row
+            order.Add(pivotVar)
 
-let solvePart2 (_rules: Dictionary<string, Rule>) =
-    // Unlocked after solving Part 1.
-    "0"
+    // Single backward pass produces exact RREF.
+    for i = order.Count - 1 downto 0 do
+        let pv = order[i]
+        let row = pivots[pv]
+        let deps =
+            row.Coeffs.Keys
+            |> Seq.filter (fun k -> k <> pv && pivots.ContainsKey(k))
+            |> Seq.toList
+        for dep in deps do
+            eliminateWith row dep pivots[dep]
+
+    let solved = Dictionary<string, bigint * bigint>()
+    for kv in pivots do
+        if kv.Value.Coeffs.Count = 1 && kv.Value.RhsX.IsInteger && kv.Value.RhsY.IsInteger then
+            solved[kv.Key] <- (kv.Value.RhsX.Num, kv.Value.RhsY.Num)
+    solved
+
+let formatCoord (solved: Dictionary<string, bigint * bigint>) (name: string) =
+    match solved.TryGetValue(name) with
+    | true, (x, y) -> sprintf "%O,%O" x y
+    | false, _ -> "N/A"
 
 [<EntryPoint>]
 let main argv =
@@ -75,7 +175,7 @@ let main argv =
         elif File.Exists("in.txt") then "in.txt"
         else "input.txt"
 
-    let rules = File.ReadAllLines(inputPath) |> parseRules
-    printfn "Part 1: %s" (solvePart1 rules)
-    printfn "Part 2: %s" (solvePart2 rules)
+    let solved = File.ReadAllLines(inputPath) |> parseEquations |> solveLinearSystem
+    printfn "Part 1: %s" (formatCoord solved "SHOVEL")
+    printfn "Part 2: %s" (formatCoord solved "X")
     0
