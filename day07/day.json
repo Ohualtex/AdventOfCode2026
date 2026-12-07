@@ -1,0 +1,24 @@
+{
+  "day": 7,
+  "title": "Lava Flows",
+  "language": "fsharp",
+  "twist": "F# 10 Discriminated Unions + memoized recursion",
+  "build": [
+    "dotnet",
+    "build",
+    "-c",
+    "Release",
+    "--nologo",
+    "-v",
+    "q"
+  ],
+  "command": [
+    "dotnet",
+    "exec",
+    "bin/Release/net10.0/Day07.dll"
+  ],
+  "expected_example": {
+    "part1": "10185,13797",
+    "part2": null
+  }
+}
