@@ -2,15 +2,17 @@ use std::env;
 use std::fs;
 use std::path::Path;
 
+const PART2_OFFSET: u128 = 100_000_000_000_000;
+
 struct Params {
     seed: String,
-    start: usize,
+    start: u128,
     length: usize,
 }
 
 fn parse_params(raw: &str) -> Params {
     let mut seed = String::new();
-    let mut start = 0usize;
+    let mut start = 0u128;
     let mut length = 0usize;
 
     for line in raw.lines() {
@@ -27,28 +29,29 @@ fn parse_params(raw: &str) -> Params {
     Params { seed, start, length }
 }
 
-fn part1(params: &Params) -> String {
-    let target_len = params.start - 1 + params.length;
-    let mut buf = params.seed.as_bytes().to_vec();
-    let mut step = 1usize;
-
-    while buf.len() < target_len {
-        let from = step - 1;
-        let to = (from + step).min(buf.len());
-        buf.reserve(to - from);
-        for i in (from..to).rev() {
-            let b = buf[i];
-            buf.push(b);
+fn char_at(seed: &[u8], mut idx: u128) -> u8 {
+    let l0 = seed.len() as u128;
+    while idx >= l0 {
+        let d = idx - l0;
+        let mut n = ((1 + 8 * d).isqrt() + 1) / 2;
+        while n * (n - 1) / 2 > d {
+            n -= 1;
         }
-        step += 1;
+        while n * (n + 1) / 2 <= d {
+            n += 1;
+        }
+        let prev_len = l0 + n * (n - 1) / 2;
+        let off = idx - prev_len;
+        idx = (2 * n - 2) - off;
     }
-
-    String::from_utf8(buf[params.start - 1..target_len].to_vec()).expect("valid utf8")
+    seed[idx as usize]
 }
 
-fn part2(_params: &Params) -> String {
-    // Unlocked after solving Part 1.
-    "0".to_string()
+fn password_at(seed: &[u8], start_1based: u128, length: usize) -> String {
+    let bytes: Vec<u8> = (0..length as u128)
+        .map(|i| char_at(seed, start_1based - 1 + i))
+        .collect();
+    String::from_utf8(bytes).expect("valid utf8")
 }
 
 fn main() {
@@ -62,6 +65,11 @@ fn main() {
 
     let raw = fs::read_to_string(path).expect("failed to read input");
     let params = parse_params(&raw);
-    println!("Part 1: {}", part1(&params));
-    println!("Part 2: {}", part2(&params));
+    let seed = params.seed.as_bytes();
+
+    println!("Part 1: {}", password_at(seed, params.start, params.length));
+    println!(
+        "Part 2: {}",
+        password_at(seed, params.start + PART2_OFFSET, params.length)
+    );
 }
