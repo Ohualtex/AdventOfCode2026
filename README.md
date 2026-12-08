@@ -13,6 +13,7 @@ A repo for [Advent of Code 2026](https://adventofcode.com/2026) — experimentin
 | [05](day05/) | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | Ruby (`2.6 Proc`) | ★ | ★ | ~48 ms | `Proc` transitions & 4-digit bounded BFS |
 | [06](day06/) | [Obscured Airfield](https://adventofcode.com/2026/day/6) | Python (`3.12 stdlib`) | ★ | ★ | ~104 ms | Degree-guided grid reconstruction & $D_4$ alignment |
 | [07](day07/) | [Lava Flows](https://adventofcode.com/2026/day/7) | F# (`.NET 10 Release`) | ★ | ★ | ~186 ms | Exact `bigint` sparse Gaussian elimination (RREF) |
+| [08](day08/) | [Word Pass](https://adventofcode.com/2026/day/8) | Rust (`1.99 -O`) | ★ | ★ | ~15 ms | $O(\log \log N)$ backward triangular jump (`u128::isqrt`) |
 
 ## Structure
 
