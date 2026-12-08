@@ -1,0 +1,20 @@
+{
+  "day": 8,
+  "title": "Word Pass",
+  "language": "rust",
+  "twist": "Rust 1.99 native (-O)",
+  "build": [
+    "rustc",
+    "-O",
+    "main.rs",
+    "-o",
+    "solution.exe"
+  ],
+  "command": [
+    ".\\solution.exe"
+  ],
+  "expected_example": {
+    "part1": "dceacbed",
+    "part2": null
+  }
+}
