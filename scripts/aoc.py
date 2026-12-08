@@ -344,9 +344,10 @@ def run_once(
     command: list[str],
     input_file: Path,
 ) -> tuple[int, str, str, float]:
+    cmd0 = str((folder / command[0]).resolve()) if command[0].startswith(("./", ".\\")) else command[0]
     start = time.perf_counter()
     proc = subprocess.run(
-        [*command, str(input_file)],
+        [cmd0, *command[1:], str(input_file)],
         cwd=folder,
         capture_output=True,
         text=True,
