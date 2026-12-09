@@ -1,0 +1,23 @@
+{
+  "day": 9,
+  "title": "Peaceful Parlor",
+  "language": "cpp",
+  "twist": "C++23 (clang++ -O2, 6-bit mask AC-3 propagation)",
+  "build": [
+    "clang++",
+    "-std=c++23",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "solution.cpp",
+    "-o",
+    "solution.out"
+  ],
+  "command": [
+    "./solution.out"
+  ],
+  "expected_example": {
+    "part1": 1853455,
+    "part2": 2663193
+  }
+}
