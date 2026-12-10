@@ -15,6 +15,7 @@ A repo for [Advent of Code 2026](https://adventofcode.com/2026) — experimentin
 | [07](day07/) | [Lava Flows](https://adventofcode.com/2026/day/7) | F# (`.NET 10 Release`) | ★ | ★ | ~186 ms | Exact `bigint` sparse Gaussian elimination (RREF) |
 | [08](day08/) | [Word Pass](https://adventofcode.com/2026/day/8) | Rust (`1.99 -O`) | ★ | ★ | ~15 ms | $O(\log \log N)$ backward triangular jump (`u128::isqrt`) |
 | [09](day09/) | [Peaceful Parlor](https://adventofcode.com/2026/day/9) | C++23 (`clang++ -O2`) | ★ | ★ | ~6 ms | 6-bit mask AC-3 & DSU premature-cycle pruning |
+| [10](day10/) | [Icy Expanse](https://adventofcode.com/2026/day/10) | Go (`1.27`) | ★ | ★ | ~151 ms | Component splitting & pairwise-PDB broadcast A* |
 
 ## Structure
 
