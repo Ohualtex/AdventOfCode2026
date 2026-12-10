@@ -1,0 +1,20 @@
+{
+  "day": 10,
+  "title": "Icy Expanse",
+  "language": "go",
+  "twist": "Go 1.27 + component splitting + A* with Hungarian heuristic",
+  "build": [
+    "go",
+    "build",
+    "-o",
+    "solution.exe",
+    "main.go"
+  ],
+  "command": [
+    ".\\solution.exe"
+  ],
+  "expected_example": {
+    "part1": 48384,
+    "part2": null
+  }
+}
