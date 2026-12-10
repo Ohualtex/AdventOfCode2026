@@ -2,7 +2,7 @@
   "day": 10,
   "title": "Icy Expanse",
   "language": "go",
-  "twist": "Go 1.27 + component splitting + A* with Hungarian heuristic",
+  "twist": "Go 1.27 + component splitting + A* with pairwise PDB heuristic",
   "build": [
     "go",
     "build",
@@ -15,6 +15,6 @@
   ],
   "expected_example": {
     "part1": 48384,
-    "part2": null
+    "part2": 11424
   }
 }
