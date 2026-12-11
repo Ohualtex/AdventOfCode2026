@@ -1,0 +1,15 @@
+{
+  "day": 11,
+  "title": "Sprawling Warehouse",
+  "language": "js",
+  "twist": "JavaScript (Node 24 ESM) + BigInt",
+  "build": null,
+  "command": [
+    "node",
+    "solution.mjs"
+  ],
+  "expected_example": {
+    "part1": 3545,
+    "part2": null
+  }
+}
