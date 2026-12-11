@@ -16,6 +16,7 @@ A repo for [Advent of Code 2026](https://adventofcode.com/2026) — experimentin
 | [08](day08/) | [Word Pass](https://adventofcode.com/2026/day/8) | Rust (`1.99 -O`) | ★ | ★ | ~15 ms | $O(\log \log N)$ backward triangular jump (`u128::isqrt`) |
 | [09](day09/) | [Peaceful Parlor](https://adventofcode.com/2026/day/9) | C++23 (`clang++ -O2`) | ★ | ★ | ~6 ms | 6-bit mask AC-3 & DSU premature-cycle pruning |
 | [10](day10/) | [Icy Expanse](https://adventofcode.com/2026/day/10) | Go (`1.27`) | ★ | ★ | ~151 ms | Component splitting & pairwise-PDB broadcast A* |
+| [11](day11/) | [Sprawling Warehouse](https://adventofcode.com/2026/day/11) | JavaScript (`Node 24 ESM`) | ★ | ★ | ~524 ms | `BigInt` backward sorted-interval inversion |
 
 ## Structure
 
