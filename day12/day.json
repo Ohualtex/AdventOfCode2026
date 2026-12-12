@@ -1,0 +1,22 @@
+{
+  "day": 12,
+  "title": "Unfathomable Workshop",
+  "language": "kotlin",
+  "twist": "Kotlin 2.5 + hierarchical 4x4 port contraction",
+  "build": [
+    "kotlinc.bat",
+    "Main.kt",
+    "-include-runtime",
+    "-d",
+    "solution.jar"
+  ],
+  "command": [
+    "java",
+    "-jar",
+    "solution.jar"
+  ],
+  "expected_example": {
+    "part1": 19472200,
+    "part2": null
+  }
+}
